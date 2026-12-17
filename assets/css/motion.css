@@ -1,0 +1,141 @@
+/* Movement and the animated sections. Everything here stops for visitors who ask for reduced motion. */
+@view-transition{navigation:auto}
+header{view-transition-name:site-header;transition:padding .3s}
+header.small{padding-block:5px;box-shadow:0 10px 30px rgba(90,20,28,.1)}
+.logo img{transition:height .3s}header.small .logo img{height:28px}
+::view-transition-old(root){animation:leave .25s both}::view-transition-new(root){animation:rise .5s both}
+@keyframes leave{to{opacity:0;transform:translateY(-16px)}}
+.progress{position:fixed;left:0;top:0;z-index:6;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#c8323f,#e9b949)}
+
+/* pause button, bottom right on every page */
+.pause{position:fixed;right:16px;bottom:16px;z-index:7;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(30,8,12,.72);color:#fff;cursor:pointer}
+.pause::before{content:'❚❚';font-size:13px}.paused .pause::before{content:'▶';font-size:15px}
+.pause .on,.paused .pause .off{display:none}.paused .pause .on{display:block}
+footer{padding-bottom:84px}
+
+/* headlines arrive word by word */
+.words .w{display:inline-block;animation:word .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*80ms + 120ms)}
+@keyframes word{from{opacity:0;transform:translateY(.6em) rotate(4deg);filter:blur(6px)}}
+
+/* header scene */
+.px{transition:none;will-change:transform}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 5s ease-in-out infinite alternate}.h2.halo{animation-delay:-2.5s}
+@keyframes halo{to{transform:scale(1.09)}}
+.flock{animation:fly 30s linear infinite;animation-delay:-7s}@keyframes fly{from{transform:translate(-120px,30px)}50%{transform:translate(690px,-30px)}to{transform:translate(1560px,10px)}}
+.wing{transform-origin:0 0;animation:flap 1.1s ease-in-out infinite alternate}.flap .wing{animation-delay:inherit}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}
+.leap{opacity:0;animation:leap 9s linear infinite}
+@keyframes leap{0%{opacity:0;transform:translate(-40px,24px) rotate(-55deg)}3%{opacity:1}7%{transform:translate(0,-46px) rotate(0)}11%{opacity:1;transform:translate(40px,24px) rotate(55deg)}12%,100%{opacity:0;transform:translate(40px,30px)}}
+.splash{opacity:0;transform-box:fill-box;transform-origin:center;animation:splash 9s ease-out infinite}
+@keyframes splash{0%{opacity:1;transform:scale(.3)}9%{opacity:0;transform:scale(2)}10%{opacity:0;transform:translateX(70px) scale(.3)}11%{opacity:1}22%{opacity:0;transform:translateX(70px) scale(2.2)}100%{opacity:0}}
+.tapped .leap{animation:leap1 1.1s linear both}.tapped .splash{animation:splash1 1s .8s ease-out both}
+@keyframes leap1{0%{opacity:1;transform:translate(-40px,20px) rotate(-55deg)}50%{opacity:1;transform:translate(0,-60px) rotate(0)}95%{opacity:1;transform:translate(40px,20px) rotate(55deg)}100%{opacity:0;transform:translate(40px,24px)}}
+@keyframes splash1{from{opacity:1;transform:translateX(70px) scale(.4)}to{opacity:0;transform:translateX(70px) scale(2.6)}}
+.puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 4.4s ease-out infinite}
+@keyframes puff{0%{opacity:.85;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(52px,-58px) scale(2.4)}}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:tree 5s ease-in-out infinite alternate}@keyframes tree{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
+.berry{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.8,.5,1) both}@keyframes pop{from{transform:scale(0)}}
+.hero{cursor:default}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals span{position:absolute;top:-24px;border-radius:80% 0 80% 0;background:#f7b9b4;box-shadow:inset 0 0 5px #fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,0) rotate(0)}50%{transform:translate(60px,420px) rotate(220deg)}to{transform:translate(-20px,860px) rotate(480deg)}}
+
+/* rolling edges between sections */
+.band,footer,.mapsec{position:relative}
+.band::before,.mapsec::before,footer::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:22px;margin-bottom:-1px;pointer-events:none;animation:roll 7s linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Cpath d='M0 12C40 -4 40 -4 80 12S120 28 160 12V22H0Z' fill='%23fde7e4'/%3E%3C/svg%3E") repeat-x}
+footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Cpath d='M0 12C40 -4 40 -4 80 12S120 28 160 12V22H0Z' fill='%235a141c'/%3E%3C/svg%3E")}
+.mapsec::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Cpath d='M0 12C40 -4 40 -4 80 12S120 28 160 12V22H0Z' fill='%232a0f15'/%3E%3C/svg%3E")}
+@keyframes roll{to{background-position-x:160px}}
+.footsea{position:absolute;left:0;right:0;bottom:100%;height:60px;pointer-events:none}
+.footsea svg{position:absolute;left:0;bottom:2px;width:150px;height:56px;overflow:visible;animation:cross 38s linear infinite,bob 2.6s ease-in-out infinite alternate}
+@keyframes cross{from{left:-170px}to{left:100%}}@keyframes bob{to{transform:translateY(5px)}}
+
+/* moving product words */
+.ticker{overflow:hidden;padding:36px 0}
+.ticker .row{background:#c8323f;color:#fff8f6;transform:rotate(-2deg) scale(1.03);padding:12px 0}
+.ticker .row.back{background:#fde7e4;color:#c8323f;transform:rotate(1.4deg) scale(1.03);margin-top:-18px}
+.ticker .track{animation-duration:60s}.ticker .back .track{animation-direction:reverse}
+.ticker .set{align-items:center}.ticker span{font:700 clamp(26px,3.6vw,46px)/1.3 var(--serif);white-space:nowrap;padding:0 26px}.ticker i{font-style:normal;font-size:24px;opacity:.7}
+
+/* journey */
+.route{list-style:none;margin:48px 0 0;padding:0;position:relative}
+.route .line{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:4px;background:repeating-linear-gradient(#e9c3bf 0 10px,transparent 10px 18px)}
+.line i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p,1)*100%);border-radius:4px;background:#c8323f}
+.line b{position:absolute;left:50%;top:calc(var(--p,1)*100%);width:48px;height:48px;margin:-24px 0 0 -24px;filter:drop-shadow(0 6px 10px rgba(200,50,63,.4))}.line svg{display:block;width:100%;height:100%}
+.stop{display:grid;grid-template-columns:1fr 1fr;column-gap:120px;align-items:center;min-height:190px}
+.stop .ico{justify-self:end;width:132px;height:132px;padding:20px;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(90,20,28,.1);filter:grayscale(1) opacity(.55);transition:filter .5s,opacity .8s,transform .8s}
+.stop .ico svg{display:block;width:100%;height:100%;overflow:hidden}
+.stop:nth-child(odd) .ico{order:2;justify-self:start}.stop:nth-child(odd) div{text-align:right}
+.stop.on .ico{filter:none;animation:ring 1s ease-out}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(200,50,63,.55)}to{box-shadow:0 0 0 26px rgba(200,50,63,0)}}
+.stop g,.stop .i-wave{transform-box:fill-box;transform-origin:center}
+.on .i-berry{animation:wiggle 1.6s ease-in-out infinite}@keyframes wiggle{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(0)}}
+.on .i-crates{animation:hop 1.8s ease-in-out infinite}@keyframes hop{30%{transform:translateY(-4px)}50%{transform:translateY(0)}}
+.on .i-snow{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.on .i-stamp{animation:stamp 2.4s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes stamp{0%{transform:scale(1.9);opacity:0}18%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
+.on .i-ship{animation:rock 2.4s ease-in-out infinite alternate}@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.on .i-wave{animation:slide 1.6s linear infinite}@keyframes slide{to{transform:translateX(-20px)}}
+.i-wave{transform-box:view-box!important}
+.on .i-awning{animation:hop 2.2s ease-in-out infinite}.on .i-heart{animation:beat 1.3s ease-in-out infinite}@keyframes beat{15%{transform:scale(1.35)}30%{transform:scale(1)}}
+@media (max-width:700px){.route .line{left:24px}.stop,.stop:nth-child(odd){display:flex;gap:18px;min-height:150px;padding-left:60px}.stop .ico,.stop:nth-child(odd) .ico{order:0;flex:none;width:84px;height:84px;padding:12px}.stop:nth-child(odd) div{text-align:left}}
+
+/* map */
+.mapsec{background:radial-gradient(120% 90% at 46% 30%,#5a1d27,#2a0f15 70%);color:#fff8f6}
+.mapsec .kicker{color:#f0a49b}
+.world{display:block;width:100%;height:auto;overflow:visible;margin:8px 0 28px}
+.dots{stroke:rgba(255,226,218,.3);stroke-width:5;stroke-linecap:round;fill:none}
+.arc{fill:none;stroke:#e9b949;stroke-width:2;opacity:.8;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease,opacity .3s,stroke-width .3s}
+.js .mapsec:not(.drawn) .arc{stroke-dashoffset:1}
+.traveller{fill:#fff;filter:drop-shadow(0 0 6px #e9b949);opacity:0}.drawn .traveller{opacity:1}
+.pin circle,.home circle{fill:#e9b949}.home circle{fill:#ff6b6b}
+.pin text,.home text{fill:#fff8f6;font:600 18px var(--sans);paint-order:stroke;stroke:#2a0f15;stroke-width:5px;stroke-linejoin:round}.home text{font-size:22px}
+circle.ping{fill:none!important;stroke:#ffd27a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
+.mapsec.focus .arc:not(.hl),.mapsec.focus .pin:not(.hl){opacity:.18}.arc.hl{stroke-width:4;opacity:1}
+.mapsec .chips{justify-content:center}.mapsec .chips li{border:0;padding:0;background:none}
+.mapsec .chips button{min-height:44px;padding:8px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.35);background:none;color:inherit;font:15px var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.mapsec .chips button:hover,.mapsec .chips button:focus-visible{background:#fff8f6;color:#2a0f15}
+@media (max-width:700px){.world text{display:none}.dots{stroke-width:7}}
+
+/* cards, buttons, photos */
+/* cards in a row arrive one after another (motion.js sets --d) */
+.js .grid>.rv.seen,.js .stats>.rv.seen{transition-delay:var(--d,0s)}
+/* lift on hover, timed separately from the arrival */
+.box,.stat,.quote{position:relative}
+.js .box.rv.seen,.js .stat.rv.seen,.js .quote.rv.seen{transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0s),translate .45s cubic-bezier(.22,1,.36,1)}
+/* the deeper shadow only fades in, which is cheaper to draw than growing one */
+.box::before,.stat::before,.quote::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 28px 60px rgba(90,20,28,.16);opacity:0;transition:opacity .45s ease;pointer-events:none}
+/* keeps the pointer on a lifted card, so it does not flicker at the bottom edge */
+.box::after,.stat::after,.quote::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px}
+@media (hover:hover){
+.js .box.rv.seen:hover,.js .stat.rv.seen:hover,.js .quote.rv.seen:hover{translate:0 -8px}
+.box:hover::before,.stat:hover::before,.quote:hover::before{opacity:1}}
+.pic{transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}.card:hover .pic{box-shadow:0 30px 50px rgba(90,20,28,.22)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;bottom:0;width:40px;left:-60px;transform:skewX(-20deg);background:rgba(255,255,255,.38);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,65%{left:-60px}100%{left:130%}}
+.event img{animation:kenburns 16s ease-in-out infinite alternate}@keyframes kenburns{to{transform:scale(1.12)}}
+.event::after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-50%;transform:rotate(14deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .8s}.event:hover::after{left:130%}
+.banner img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes settle{from{transform:scale(1.18)}}.banner{overflow:hidden}
+.shots .shot{transition:transform .35s,border-radius .35s}.shots .shot:hover{transform:translateY(-10px) rotate(-2deg);border-radius:80px 20px}
+.js .wipe{clip-path:inset(0 100% 0 0)}.js .wipe.seen{clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.js .gallery a{opacity:0;transform:translateY(40px) scale(.94)}.js .gallery a.seen{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+dialog[open] img{animation:zoomin .35s ease-out}@keyframes zoomin{from{opacity:0;transform:scale(.92)}}
+details[open] p{animation:rise .5s both}
+
+/* about timeline draws itself */
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:104px;top:0;width:3px;height:calc(var(--p,1)*100%);background:#c8323f;border-radius:3px}
+.timeline li{position:relative}
+.timeline li::after{content:'';position:absolute;left:97px;top:40px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #e9c3bf;transition:transform .4s cubic-bezier(.3,2,.5,1),background .3s,border-color .3s}
+.timeline li.on::after{background:#c8323f;border-color:#c8323f;transform:scale(1.25)}
+@media (max-width:560px){.timeline::before,.timeline li::after{display:none}}
+
+/* stop loops: when paused by the visitor, or while scrolled out of view */
+.paused .amb,.paused .amb *,.paused .track,.paused .band::before,.paused .mapsec::before,.paused footer::before,.paused .footsea svg,.paused .petals span,.paused .btn::after,.paused .event img,.paused .route .stop svg *,.off,.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .rv,.js .gallery a{opacity:1;transform:none}.js .wipe{clip-path:none}.js .mapsec:not(.drawn) .arc{stroke-dashoffset:0}
+.petals,.footsea,.pause,.traveller,.ticker{display:none}.flock{transform:translateX(760px)}.stop .ico{filter:none}}
+html:not(.js) .pause{display:none}html:not(.js) .stop .ico{filter:none}
+@media print{.js .gallery a{opacity:1;transform:none}.js .wipe{clip-path:none}.pause,.progress,.petals{display:none}}
